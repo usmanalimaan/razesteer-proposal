@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RazeSteer - DevOps Partnership Proposal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #1a202c;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .header-accent {
+            height: 8px;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 50%, #4facfe 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+        
+        .hero-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo-container {
+            background: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .logo-container img {
+            height: 45px;
+            width: auto;
+            display: block;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            opacity: 0.9;
+            font-weight: 300;
+            max-width: 600px;
+        }
+        
+        .content {
+            padding: 50px;
+        }
+        
+        .intro-section {
+            background: #f8fafc;
+            border-left: 4px solid #3b82f6;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+        
+        .intro-section h2 {
+            color: #1e40af;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 16px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .highlight-box::after {
+            content: '→';
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            opacity: 0.3;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 50px 0 30px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .case-studies {
+            display: grid;
+            gap: 25px;
+        }
+        
+        .case-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.1);
+            border-color: #3b82f6;
+        }
+        
+        .case-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+        }
+        
+        .case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+        
+        .case-number {
+            background: #3b82f6;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .case-location {
+            background: #f1f5f9;
+            color: #64748b;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .case-card h3 {
+            font-size: 22px;
+            color: #1e293b;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .case-type {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .deliverables {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .deliverables li {
+            padding: 8px 0;
+            padding-left: 28px;
+            position: relative;
+            color: #475569;
+            font-size: 15px;
+        }
+        
+        .deliverables li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: 700;
+        }
+        
+        .impact-box {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .impact-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #166534;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .impact-text {
+            color: #15803d;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        .phases {
+            display: grid;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .phase-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid #e2e8f0;
+            position: relative;
+        }
+        
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .phase-badge {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .phase-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        .phase-items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .phase-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #475569;
+            padding: 8px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .tech-tag {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-tag:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+            transform: translateY(-2px);
+        }
+        
+        .why-section {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-top: 40px;
+        }
+        
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .why-item {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+        }
+        
+        .why-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .why-text h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .why-text p {
+            font-size: 14px;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 50px;
+            text-align: center;
+            margin-top: 50px;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .cta-text {
+            font-size: 18px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .signature {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .signature-info h3 {
+            font-size: 24px;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .signature-title {
+            color: #64748b;
+            font-size: 16px;
+        }
+        
+        .signature-logo {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .signature-logo img {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+            .case-card:hover, .tech-tag:hover {
+                transform: none;
+            }
+            .logo-container, .signature-logo {
+                box-shadow: none;
+                border: 1px solid #e2e8f0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero { padding: 30px; }
+            .hero-header { flex-direction: column; gap: 20px; margin-bottom: 30px; }
+            .hero h1 { font-size: 28px; }
+            .content { padding: 30px; }
+            .phase-items { grid-template-columns: 1fr; }
+            .why-grid { grid-template-columns: 1fr; }
+            .signature { flex-direction: column; text-align: center; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-accent"></div>
+        
+        <div class="hero">
+            <div class="hero-header">
+                <div class="logo-container">
+                    <img src="https://razesteer.com/wp-content/uploads/2025/10/site-logo.png" alt="RazeSteer Logo">
+                </div>
+                <div class="hero-badge">Partnership Proposal</div>
+            </div>
+            
+            <div class="hero-content">
+                <h1>Senior DevOps & Infrastructure Partnership</h1>
+                <p class="hero-subtitle">Strengthening your live SaaS platform for serious growth without rebuilding  specialized support for short-term rental platforms in the GCC region.</p>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="intro-section">
+                <h2>Hello from RazeSteer,</h2>
+                <p style="font-size: 16px; color: #475569; line-height: 1.8;">
+                    I reviewed your requirement carefully, and this is exactly the type of engagement we specialize in  <strong>strengthening live SaaS platforms without rebuilding them</strong>.
+                </p>
+                <p style="margin-top: 15px; color: #64748b;">
+                    My name is <strong>Usman Ali Maan</strong>, founder of <strong>RazeSteer</strong>. We are a DevOps-focused engineering team supporting live SaaS systems across Saudi Arabia and GCC. We focus on reliability engineering, infrastructure hardening, and scalable architecture for growing platforms.
+                </p>
+            </div>
+            
+            <div class="highlight-box">
+                <strong style="font-size: 18px; display: block; margin-bottom: 10px;">This is not about rebuilding your system.</strong>
+                <span style="font-size: 22px; font-weight: 300;">It is about preparing it for serious growth.</span>
+            </div>
+            
+            <div class="section-title">
+                <div class="section-icon">🇸🇦</div>
+                <span>Our Saudi & GCC SaaS Experience</span>
+            </div>
+            
+            <div class="case-studies">
+                <div class="case-card">
+                    <div class="case-header">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="case-number">1</div>
+                            <div>
+                                <h3>Wateen.ai</h3>
+                                <div class="case-type">AI-powered SaaS Platform • KSA</div>
+                            </div>
+                        </div>
+                        <span class="case-location">🇸🇦 Saudi Arabia</span>
+                    </div>
+                    <ul class="deliverables">
+                        <li>Cloud infrastructure restructuring</li>
+                        <li>Kubernetes optimization</li>
+                        <li>CI/CD automation pipelines</li>
+                        <li>Performance tuning for production workloads</li>
+                        <li>Monitoring and alerting implementation</li>
+                    </ul>
+                    <div class="impact-box">
+                        <div class="impact-label">Business Impact</div>
+                        <div class="impact-text">Improved deployment reliability and scalable infrastructure readiness</div>
+                    </div>
+                </div>
+                
+                <div class="case-card">
+                    <div class="case-header">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="case-number">2</div>
+                            <div>
+                                <h3>Reachware</h3>
+                                <div class="case-type">High-Traffic Enterprise SaaS</div>
+                            </div>
+                        </div>
+                        <span class="case-location">🌐 GCC</span>
+                    </div>
+                    <ul class="deliverables">
+                        <li>Production-grade DevOps pipelines</li>
+                        <li>Server hardening on Ubuntu environments</li>
+                        <li>Scaling strategy improvements</li>
+                        <li>Observability and log management</li>
+                    </ul>
+                    <div class="impact-box">
+                        <div class="impact-label">Business Impact</div>
+                        <div class="impact-text">Strengthened uptime and production stability under growing traffic</div>
+                    </div>
+                </div>
+                
+                <div class="case-card">
+                    <div class="case-header">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="case-number">3</div>
+                            <div>
+                                <h3>Jigsaw</h3>
+                                <div class="case-type">Multi-Service SaaS Platform • jigsawme.io</div>
+                            </div>
+                        </div>
+                        <span class="case-location">🌐 GCC</span>
+                    </div>
+                    <ul class="deliverables">
+                        <li>Cloud environment stabilization</li>
+                        <li>Secure environment segregation</li>
+                        <li>Deployment automation</li>
+                        <li>Infrastructure reliability improvements</li>
+                    </ul>
+                    <div class="impact-box">
+                        <div class="impact-label">Business Impact</div>
+                        <div class="impact-text">Reduced operational friction and improved deployment confidence</div>
+                    </div>
+                </div>
+                
+                <div class="case-card">
+                    <div class="case-header">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="case-number">4</div>
+                            <div>
+                                <h3>Lync</h3>
+                                <div class="case-type">Scaling SaaS Environment</div>
+                            </div>
+                        </div>
+                        <span class="case-location">🌐 GCC</span>
+                    </div>
+                    <ul class="deliverables">
+                        <li>Infrastructure restructuring</li>
+                        <li>CI/CD modernization</li>
+                        <li>Security hardening</li>
+                        <li>Performance and resource optimization</li>
+                    </ul>
+                    <div class="impact-box">
+                        <div class="impact-label">Business Impact</div>
+                        <div class="impact-text">More predictable deployments and stronger system resilience</div>
+                    </div>
+                </div>
+                
+                <div class="case-card">
+                    <div class="case-header">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="case-number">5</div>
+                            <div>
+                                <h3>Eddekhar</h3>
+                                <div class="case-type">Financial SaaS • KSA</div>
+                            </div>
+                        </div>
+                        <span class="case-location">🇸🇦 Saudi Arabia</span>
+                    </div>
+                    <p style="color: #475569; margin-bottom: 15px; font-size: 15px;">
+                        Led a <strong>production migration from Azure to GCP</strong> while keeping DEV, QA, and PROD fully operational.
+                    </p>
+                    <ul class="deliverables">
+                        <li>Kubernetes cluster architecture</li>
+                        <li>Workload Identity integration</li>
+                        <li>Secret Manager security integration</li>
+                        <li>Multi-environment pipelines</li>
+                        <li>Zero-downtime DNS transitions</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section-title">
+                <div class="section-icon">🎯</div>
+                <span>Our 3-Phase Approach</span>
+            </div>
+            
+            <p style="color: #64748b; margin-bottom: 20px; font-size: 16px;">
+                Since your system is already operational, our structured approach would be:
+            </p>
+            
+            <div class="phases">
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-badge">PHASE 1</span>
+                        <span class="phase-title">Deep Infrastructure Audit</span>
+                    </div>
+                    <div class="phase-items">
+                        <div class="phase-item">🔒 Ubuntu server hardening review</div>
+                        <div class="phase-item">⚡ Cloud resource efficiency review</div>
+                        <div class="phase-item">🛡️ Security posture validation</div>
+                        <div class="phase-item">💾 Backup and disaster recovery testing</div>
+                        <div class="phase-item">💰 Cost and architecture optimization</div>
+                    </div>
+                </div>
+                
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-badge">PHASE 2</span>
+                        <span class="phase-title">Scalability Preparation</span>
+                    </div>
+                    <div class="phase-items">
+                        <div class="phase-item">📈 Horizontal scaling strategy</div>
+                        <div class="phase-item">⚖️ Load balancer validation</div>
+                        <div class="phase-item">🔄 Database replication readiness</div>
+                        <div class="phase-item">⚡ Caching layer improvements</div>
+                        <div class="phase-item">🧪 Failover scenario testing</div>
+                    </div>
+                </div>
+                
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-badge">PHASE 3</span>
+                        <span class="phase-title">Deployment Reliability</span>
+                    </div>
+                    <div class="phase-items">
+                        <div class="phase-item">🚀 CI/CD optimization</div>
+                        <div class="phase-item">↩️ Rollback-safe deployments</div>
+                        <div class="phase-item">🎨 Blue-green or rolling release strategy</div>
+                        <div class="phase-item">📊 Centralized logging and alerting</div>
+                        <div class="phase-item">📋 SLA-driven monitoring setup</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-title">
+                <div class="section-icon">🛠️</div>
+                <span>Our DevOps Stack</span>
+            </div>
+            
+            <div class="tech-stack">
+                <div class="tech-tag">🐧 Ubuntu</div>
+                <div class="tech-tag">☁️ AWS</div>
+                <div class="tech-tag">☁️ GCP</div>
+                <div class="tech-tag">☁️ Azure</div>
+                <div class="tech-tag">⚓ Kubernetes</div>
+                <div class="tech-tag">🐳 Docker</div>
+                <div class="tech-tag">🏗️ Terraform</div>
+                <div class="tech-tag">🔄 GitHub Actions</div>
+                <div class="tech-tag">🔄 GitLab CI</div>
+                <div class="tech-tag">🌐 NGINX</div>
+                <div class="tech-tag">⚡ Redis</div>
+                <div class="tech-tag">🗄️ MySQL</div>
+                <div class="tech-tag">🗄️ PostgreSQL</div>
+                <div class="tech-tag">📈 Prometheus</div>
+                <div class="tech-tag">📊 Grafana</div>
+            </div>
+            
+            <div class="why-section">
+                <div class="section-title" style="margin: 0 0 10px 0; color: white;">
+                    <div class="section-icon" style="background: rgba(255,255,255,0.2);">🤝</div>
+                    <span style="color: white;">Why RazeSteer?</span>
+                </div>
+                
+                <div class="why-grid">
+                    <div class="why-item">
+                        <div class="why-icon">🇸🇦</div>
+                        <div class="why-text">
+                            <h4>Real SaaS Scaling Experience</h4>
+                            <p>Proven track record in the Saudi market and GCC region</p>
+                        </div>
+                    </div>
+                    <div class="why-item">
+                        <div class="why-icon">🎯</div>
+                        <div class="why-text">
+                            <h4>Long-Term Ownership Mindset</h4>
+                            <p>We treat your infrastructure as our own</p>
+                        </div>
+                    </div>
+                    <div class="why-item">
+                        <div class="why-icon">📋</div>
+                        <div class="why-text">
+                            <h4>Structured Documentation</h4>
+                            <p>Engineering process with full transparency</p>
+                        </div>
+                    </div>
+                    <div class="why-item">
+                        <div class="why-icon">👥</div>
+                        <div class="why-text">
+                            <h4>Team Depth</h4>
+                            <p>No single point of dependency</p>
+                        </div>
+                    </div>
+                    <div class="why-item">
+                        <div class="why-icon">⏰</div>
+                        <div class="why-text">
+                            <h4>30+ Hours/Week Ready</h4>
+                            <p>Comfortable with your engagement model</p>
+                        </div>
+                    </div>
+                    <div class="why-item">
+                        <div class="why-icon">💰</div>
+                        <div class="why-text">
+                            <h4>Budget Aligned</h4>
+                            <p>Comfortable within your $20-30/hour range</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <div class="cta-content">
+                    <div class="cta-title">Ready to Strengthen Your Platform?</div>
+                    <p class="cta-text">
+                        We can begin with a <strong>structured infrastructure review sprint</strong>, delivering a clear roadmap within the first week.
+                    </p>
+                    <p style="font-size: 16px; opacity: 0.9;">
+                        If you are looking for a DevOps partner who thinks in terms of <strong>uptime</strong>, <strong>scalability</strong>, and <strong>long-term infrastructure maturity</strong>, we would be glad to support you.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="signature">
+                <div class="signature-info">
+                    <h3>Usman Ali Maan</h3>
+                    <div class="signature-title">Founder & Lead DevOps Engineer</div>
+                </div>
+                <div class="signature-logo">
+                    <img src="https://razesteer.com/wp-content/uploads/2025/10/site-logo.png" alt="RazeSteer Logo">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- <div style="text-align: center; margin-top: 30px; color: rgba(255,255,255,0.8); font-size: 14px;">
+        <p>Save this page as PDF: Press Ctrl+P (or Cmd+P on Mac) → Select "Save as PDF" → Choose "More settings" → Enable "Background graphics"</p>
+    </div> -->
+</body>
+</html>
